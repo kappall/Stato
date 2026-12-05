@@ -1,63 +1,28 @@
-<div class="toolbar">
-  <button 
-    class="tool-btn" 
-    [class.active]="isActive('addState')"
-    (click)="setMode('addState')" 
-    title="A">
-    Add State
-  </button>
-  <button 
-    class="tool-btn" 
-    [class.active]="isActive('addTransition')"
-    (click)="setMode('addTransition')" 
-    title="T">
-    Add Transition
-  </button>
-  <button 
-    class="tool-btn" 
-    [class.active]="isActive('setInitial')"
-    (click)="setMode('setInitial')" 
-    title="I">
-    Set Initial
-  </button>
-  <button 
-    class="tool-btn" 
-    [class.active]="isActive('setFinal')"
-    (click)="setMode('setFinal')" 
-    title="F">
-    Set Final
-  </button>
-  <button 
-    class="tool-btn" 
-    [class.active]="isActive('move')"
-    (click)="setMode('move')" 
-    title="M">
-    Move
-  </button>
-  <button 
-    class="tool-btn" 
-    [class.active]="isActive('delete')"
-    (click)="setMode('delete')" 
-    title="D">
-    Delete
-  </button>
-  <div class="flex-spacer"></div>
-  <button 
-    class="tool-btn export" 
-    (click)="exportCanvas()" 
-    title="E">
-    Export
-  </button>
-  <button 
-    class="tool-btn" 
-    (click)="toggleFullscreen()" 
-    title="Space">
-    Fullscreen
-  </button>
-  <label class="tool-btn toggle" [class.active]="customNames">
-    <input type="checkbox" 
-           [checked]="customNames" 
-           (change)="toggleCustomNames()"> 
+<header class="toolbar">
+  <span class="brand">STATO</span>
+
+  <div class="group" role="group" aria-label="Editor tools">
+    <button type="button" class="btn" [class.active]="isActive('addState')" (click)="setMode('addState')" title="Add State (A)">Add State</button>
+    <button type="button" class="btn" [class.active]="isActive('addTransition')" (click)="setMode('addTransition')" title="Add Transition (T)">Transition</button>
+    <button type="button" class="btn" [class.active]="isActive('setInitial')" (click)="setMode('setInitial')" title="Set Initial (I)">Initial</button>
+    <button type="button" class="btn" [class.active]="isActive('setFinal')" (click)="setMode('setFinal')" title="Toggle Final (F)">Final</button>
+    <button type="button" class="btn" [class.active]="isActive('move')" (click)="setMode('move')" title="Move / Pan (M / Esc)">Move</button>
+    <button type="button" class="btn" [class.active]="isActive('delete')" (click)="setMode('delete')" title="Delete (D)">Delete</button>
+  </div>
+
+  <div class="group" role="group" aria-label="History">
+    <button type="button" class="btn" [disabled]="!store.canUndo()" (click)="store.undo()" title="Undo (Cmd/Ctrl+Z)">Undo</button>
+    <button type="button" class="btn" [disabled]="!store.canRedo()" (click)="store.redo()" title="Redo (Cmd/Ctrl+Shift+Z)">Redo</button>
+  </div>
+
+  <div class="spacer"></div>
+
+  <button type="button" class="btn" [class.active]="ui.snapToGrid()" (click)="ui.toggleSnapToGrid()" title="Snap to 28px grid">Snap</button>
+  <label class="btn toggle" [class.active]="ui.customNames()">
+    <input type="checkbox" [checked]="ui.customNames()" (change)="toggleCustomNames()">
     Custom Names
   </label>
-</div>
+  <button type="button" class="btn" (click)="exportPng()" title="Export PNG (E)">Export PNG</button>
+  <button type="button" class="btn" [class.active]="ui.isFullscreen()" (click)="toggleFullscreen()" title="Fullscreen (Space)">Fullscreen</button>
+  <button type="button" class="btn" [disabled]="store.states().length === 0" (click)="clearAll()" title="Clear canvas">Clear</button>
+</header>

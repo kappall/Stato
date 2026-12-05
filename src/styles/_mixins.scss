@@ -1,48 +1,33 @@
 @use 'variables' as *;
 
-@mixin button-base {
-  padding: $spacing-sm $spacing-md;
-  border-radius: $radius-sm;
+@mixin flat-btn {
+  padding: 6px 10px;
+  border: 1px solid $rule;
+  background: $surface;
+  color: $ink;
+  font-family: $font-mono;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
   cursor: pointer;
-  font-size: $font-size-sm;
-  font-weight: 500;
-  transition: all $transition-fast;
-  border: 1px solid $color-gray-300;
-  
-  &:hover {
-    transform: translateY(-1px);
-    box-shadow: $shadow-md;
+
+  &:hover:not(:disabled):not(.active):not(.primary) {
+    background: #e9e7e0;
   }
-  
-  &:active {
-    transform: translateY(0);
+
+  &.active,
+  &.primary {
+    background: $ink;
+    color: $bg;
+
+    &:hover:not(:disabled) {
+      background: #2b2b2b;
+    }
   }
-}
 
-// Card/Container styles
-@mixin card {
-  background: $color-white;
-  border-radius: $radius-md;
-  padding: $spacing-md;
-  box-shadow: $shadow-md;
-}
-
-// Flexbox centering
-@mixin flex-center {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-
-@mixin mobile {
-  @media (max-width: $breakpoint-mobile) {
-    @content;
+  &:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
   }
-}
-
-@mixin transition($properties...) {
-  transition-property: $properties;
-  transition-duration: $transition-normal;
-  transition-timing-function: ease;
 }

@@ -1,41 +1,110 @@
-import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { CanvasService } from 'app/services/canvas.service';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  HostListener,
+  inject,
+} from '@angular/core';
+import { AutomataStore } from '../../state/automata.store';
+import { EditorMode, EditorUiStore } from '../../state/editor-ui.store';
 
 @Component({
   selector: 'app-toolbar',
   standalone: true,
-  imports: [CommonModule],
+  imports: [],
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './toolbar.component.html',
-  styleUrls: ['./toolbar.component.scss']
+  styleUrls: ['./toolbar.component.scss'],
 })
 export class ToolbarComponent {
-  currentMode: string = 'move';
-  customNames: boolean = false;
-  isFullscreen: boolean = false;
+  readonly store = inject(AutomataStore);
+  readonly ui = inject(EditorUiStore);
 
-  constructor(private canvasService: CanvasService) {}
+  @HostListener('window:keydown', ['$event'])
+  handleKeydown(event: KeyboardEvent): void {
+    const target = event.target as HTMLElement | null;
+    const isTyping =
+      target &&
+      (target.tagName === 'INPUT' ||
+        target.tagName === 'TEXTAREA' ||
+        target.isContentEditable);
 
-  setMode(mode: string): void {
-    this.currentMode = mode;
-    this.canvasService.setMode(mode);
+    if ((event.metaKey || event.ctrlKey) && !isTyping) {
+      const k = event.key.toLowerCase();
+      if (k === 'z' && !event.shiftKey) {
+        event.preventDefault();
+        this.store.undo();
+        return;
+      }
+      if ((k === 'z' && event.shiftKey) || k === 'y') {
+        event.preventDefault();
+        this.store.redo();
+        return;
+      }
+    }
+
+    if (event.metaKey || event.ctrlKey || event.altKey || isTyping) return;
+
+    switch (event.key.toLowerCase()) {
+      case 'a':
+        this.setMode('addState');
+        break;
+      case 't':
+        this.setMode('addTransition');
+        break;
+      case 'i':
+        this.setMode('setInitial');
+        break;
+      case 'f':
+        this.setMode('setFinal');
+        break;
+      case 'm':
+      case 'escape':
+        this.setMode('move');
+        break;
+      case 'd':
+        this.setMode('delete');
+        break;
+      case 'e':
+        event.preventDefault();
+        this.exportPng();
+        break;
+      case ' ':
+        event.preventDefault();
+        this.toggleFullscreen();
+        break;
+    }
   }
 
-  isActive(mode: string): boolean {
-    return this.currentMode === mode;
+  setMode(mode: EditorMode): void {
+    this.ui.setMode(mode);
+  }
+
+  isActive(mode: EditorMode): boolean {
+    return this.ui.mode() === mode;
   }
 
   toggleCustomNames(): void {
-    this.customNames = !this.customNames;
-    this.canvasService.setCustomNames(this.customNames);
+    this.ui.toggleCustomNames();
   }
 
-  exportCanvas(): void {
-    this.canvasService.exportCanvas();
+  exportPng(): void {
+    this.ui.requestExportPng();
   }
 
   toggleFullscreen(): void {
-    this.isFullscreen = !this.isFullscreen;
-    this.canvasService.toggleFullscreen(this.isFullscreen);
+    this.ui.toggleFullscreen();
+  }
+
+  clearAll(): void {
+    if (this.store.states().length === 0) return;
+    this.ui.requestConfirm(
+      'Clear all states and transitions?',
+      'Clear',
+      () => {
+        this.store.clearAutomaton();
+        this.ui.select(null);
+        this.ui.setMode('move');
+      }
+    );
   }
 }

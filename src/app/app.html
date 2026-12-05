@@ -1,5 +1,35 @@
 <div class="main-container">
   <app-toolbar></app-toolbar>
   <app-canvas></app-canvas>
-  <app-instructions></app-instructions>
+  <app-simulation-panel></app-simulation-panel>
+
+  <footer class="shortcuts-strip">
+    <span><strong>A</strong> State</span>
+    <span><strong>T</strong> Transition</span>
+    <span><strong>I</strong> Initial</span>
+    <span><strong>F</strong> Final</span>
+    <span><strong>M</strong> Move</span>
+    <span><strong>D</strong> Delete</span>
+    <span><strong>DBL-CLICK</strong> Rename / Edit</span>
+    <span><strong>E</strong> PNG</span>
+    <span><strong>SPACE</strong> Fullscreen</span>
+  </footer>
+
+  <app-inline-popover></app-inline-popover>
+
+  @if (ui.toast(); as toast) {
+    <div class="toast" role="status">{{ toast.text }}</div>
+  }
+
+  @if (ui.confirmDialog(); as dlg) {
+    <div class="modal-backdrop" (click)="ui.closeConfirm()">
+      <div class="modal-card" (click)="$event.stopPropagation()" role="dialog" aria-modal="true">
+        <p class="modal-msg">{{ dlg.message }}</p>
+        <div class="modal-actions">
+          <button type="button" class="btn" (click)="ui.closeConfirm()">Cancel</button>
+          <button type="button" class="btn primary" (click)="confirmAction()">{{ dlg.confirmLabel }}</button>
+        </div>
+      </div>
+    </div>
+  }
 </div>

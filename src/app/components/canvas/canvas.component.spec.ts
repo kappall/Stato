@@ -7,12 +7,9 @@ describe('CanvasComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ CanvasComponent ]
-    })
-    .compileComponents();
-  });
+      imports: [CanvasComponent],
+    }).compileComponents();
 
-  beforeEach(() => {
     fixture = TestBed.createComponent(CanvasComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
@@ -21,6 +18,4 @@ describe('CanvasComponent', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
-
-  // Add more tests here as needed
 });

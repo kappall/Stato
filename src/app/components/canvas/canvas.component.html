@@ -1,5 +1,13 @@
 <div class="canvas-wrapper">
-  <canvas 
-    #canvas>
+  <canvas
+    #canvas
+    [style.cursor]="cursorStyle()"
+    (mousedown)="onMouseDown($event)"
+    (mousemove)="onMouseMove($event)"
+    (mouseup)="onMouseUp()"
+    (mouseleave)="onMouseUp()"
+    (click)="onClick($event)"
+    (dblclick)="onDoubleClick($event)"
+    (wheel)="onWheel($event)">
   </canvas>
 </div>

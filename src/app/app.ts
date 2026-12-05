@@ -1,15 +1,31 @@
-import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { ToolbarComponent } from './components/toolbar/toolbar.component';
 import { CanvasComponent } from './components/canvas/canvas.component';
-import { InstructionsComponent } from './components/instructions/instructions.component';
+import { SimulationPanelComponent } from './components/simulation-panel/simulation-panel.component';
+import { InlinePopoverComponent } from './components/inline-popover/inline-popover.component';
+import { EditorUiStore } from './state/editor-ui.store';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, ToolbarComponent, CanvasComponent, InstructionsComponent],
+  standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [
+    ToolbarComponent,
+    CanvasComponent,
+    SimulationPanelComponent,
+    InlinePopoverComponent,
+  ],
   templateUrl: './app.html',
-  styleUrl: './app.scss'
+  styleUrl: './app.scss',
 })
 export class App {
-  protected title = 'AutomataLab';
+  readonly ui = inject(EditorUiStore);
+
+  confirmAction(): void {
+    const dlg = this.ui.confirmDialog();
+    if (dlg) {
+      dlg.onConfirm();
+      this.ui.closeConfirm();
+    }
+  }
 }

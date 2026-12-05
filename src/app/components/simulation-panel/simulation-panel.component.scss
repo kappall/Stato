@@ -1,0 +1,113 @@
+@use 'index' as *;
+
+.sim-bar {
+  border: 1px solid $rule;
+  background: $surface;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sim-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.sim-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.sim-input {
+  flex: 1 1 200px;
+  padding: 6px 8px;
+  border: 1px solid $rule;
+  background: $bg;
+  color: $ink;
+  font-size: 13px;
+
+  &:focus {
+    outline: 2px solid $ink;
+    outline-offset: -2px;
+  }
+}
+
+.btn {
+  @include flat-btn;
+}
+
+.sim-trace {
+  border-top: 1px solid $rule-soft;
+  padding-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.trace-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.tag {
+  padding: 2px 6px;
+  border: 1px solid $rule;
+  font-size: 11px;
+  font-weight: 700;
+
+  &.ok {
+    background: $ink;
+    color: $bg;
+  }
+
+  &.accent {
+    background: $signal;
+    border-color: $signal;
+    color: $surface;
+  }
+}
+
+.step-num {
+  font-weight: 700;
+  color: $ink-muted;
+}
+
+.step-msg {
+  color: $ink;
+}
+
+.tape {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+
+.cell {
+  min-width: 26px;
+  height: 26px;
+  padding: 0 6px;
+  border: 1px solid $rule;
+  background: $bg;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+
+  &.consumed {
+    background: #dcdad0;
+  }
+
+  &.current {
+    background: $signal;
+    border-color: $signal;
+    color: $surface;
+  }
+}

@@ -2,11 +2,13 @@
 
 html, body, app-root {
   height: 100%;
+  color-scheme: light;
 }
 
 body {
-  font-family: $font-family;
-  background: $color-gray-100;
+  font-family: $font-mono;
+  background: $bg;
+  color: $ink;
   margin: 0;
   padding: 0;
   overflow-x: hidden;
@@ -14,10 +16,12 @@ body {
 
 * {
   box-sizing: border-box;
+  border-radius: 0;
 }
 
-button {
+button, input {
   font-family: inherit;
+  border-radius: 0;
 }
 
 .main-container.fullscreen {
@@ -27,14 +31,11 @@ button {
   position: fixed;
   inset: 0;
   z-index: 1000;
-  display: flex;
-  flex-direction: column;
-  background: $color-white;
+  background: $bg;
   height: 100%;
-}
 
-.main-container.fullscreen header,
-.main-container.fullscreen .user-guide,
-.main-container.fullscreen footer {
-  display: none;
+  app-simulation-panel,
+  .shortcuts-strip {
+    display: none;
+  }
 }

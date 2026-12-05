@@ -1,1 +1,53 @@
-<p>simulation-panel works!</p>
+<section class="sim-bar" aria-label="Simulator">
+  <div class="sim-controls">
+    <label for="sim-input" class="sim-label">INPUT</label>
+    <input
+      id="sim-input"
+      type="text"
+      class="sim-input"
+      [ngModel]="sim.inputString()"
+      (ngModelChange)="sim.setInput($event)"
+      (keydown.enter)="run()"
+      placeholder="string (empty = ε)"
+    />
+    <button type="button" class="btn primary" (click)="run()">Run</button>
+    <button type="button" class="btn" (click)="prevStep()" [disabled]="!sim.isSimulating() || sim.currentStepIndex() <= 0">Prev</button>
+    <button type="button" class="btn" (click)="togglePlay()">{{ sim.isPlaying() ? 'Pause' : 'Play' }}</button>
+    <button type="button" class="btn" (click)="nextStep()" [disabled]="!sim.isSimulating() || sim.currentStepIndex() >= sim.steps().length - 1">Next</button>
+    <button type="button" class="btn" (click)="reset()" [disabled]="!sim.isSimulating()">Reset</button>
+  </div>
+
+  @if (sim.isSimulating() && sim.result(); as result) {
+    @if (sim.currentStep(); as step) {
+      <div class="sim-trace">
+        <div class="trace-meta">
+          <span class="tag">{{ kindLabel() }}</span>
+          @if (result.error) {
+            <span class="tag accent">NO INITIAL STATE</span>
+          } @else {
+            <span class="tag" [class.ok]="result.accepted" [class.accent]="!result.accepted">
+              {{ result.accepted ? 'ACCEPTED' : 'REJECTED' }}
+            </span>
+          }
+          <span class="step-num">{{ sim.currentStepIndex() + 1 }} / {{ sim.steps().length }}</span>
+          <span class="step-msg">{{ step.message }}</span>
+        </div>
+
+        <div class="tape" aria-label="Input tape">
+          @if (tapeCharacters().length === 0) {
+            <span class="cell current">ε</span>
+          } @else {
+            @for (ch of tapeCharacters(); track $index) {
+              <span
+                class="cell"
+                [class.consumed]="$index < consumedCount()"
+                [class.current]="$index === consumedCount() - 1 && step.consumedSymbol !== null">
+                {{ ch }}
+              </span>
+            }
+          }
+        </div>
+      </div>
+    }
+  }
+</section>

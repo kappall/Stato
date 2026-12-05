@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { App } from './app';
 
-describe('App', () => {
+describe('App (STATO)', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App],
@@ -10,14 +10,15 @@ describe('App', () => {
 
   it('should create the app', () => {
     const fixture = TestBed.createComponent(App);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
+    expect(fixture.componentInstance).toBeTruthy();
   });
 
-  it('should render title', () => {
+  it('renders toolbar, canvas, and simulation panel', () => {
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, AutomataLab');
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.querySelector('app-toolbar')).toBeTruthy();
+    expect(el.querySelector('app-canvas')).toBeTruthy();
+    expect(el.querySelector('app-simulation-panel')).toBeTruthy();
   });
 });
