@@ -32,7 +32,7 @@ jobs:
 
       - name: Build Angular for GitHub Pages
         run: |
-          npm run build -- --configuration=production --base-href "/stato/"
+          npm run build -- --configuration=production --base-href "/Stato/"
           cp dist/AutomataLab/browser/index.html dist/AutomataLab/browser/404.html
 
       - name: Deploy to gh-pages
